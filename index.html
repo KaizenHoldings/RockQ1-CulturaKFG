@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rock Q1 · Cultura Organizacional KFG</title>
+  <style>
+    :root{
+      --navy:#0b3551;
+      --teal:#5b9ea3;
+      --bg:#f4f7f8;
+      --card:#ffffff;
+      --text:#163247;
+      --muted:#6d8090;
+      --line:#d8e3e8;
+      --ok:#e8f5f1;
+      --warn:#fff4e5;
+      --bad:#fdecec;
+      --shadow:0 12px 28px rgba(11,53,81,.08);
+      --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:20;
+      backdrop-filter:saturate(160%) blur(10px);
+      background:rgba(244,247,248,.9);
+      border-bottom:1px solid rgba(216,227,232,.8);
+    }
+    .topbar-inner{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:14px 28px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:800;
+      color:var(--navy);
+      letter-spacing:.02em;
+    }
+    .brand img{
+      height:34px;
+      width:auto;
+      display:block;
+    }
+    .nav{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+      font-size:14px;
+    }
+    .nav a{
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+    }
+    .wrap{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:34px 28px 60px;
+    }
+    .hero{
+      background:linear-gradient(135deg,var(--navy),#134768 58%, var(--teal));
+      color:white;
+      border-radius:30px;
+      padding:42px;
+      box-shadow:var(--shadow);
+      margin-bottom:22px;
+    }
+    .eyebrow{
+      font-size:13px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      opacity:.88;
+      margin-bottom:12px;
+    }
+    h1{
+      margin:0 0 12px 0;
+      font-size:40px;
+      line-height:1.08;
+      max-width:920px;
+    }
+    .hero p{
+      margin:0;
+      max-width:860px;
+      font-size:18px;
+      opacity:.94;
+    }
+
+    .summary{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+      margin-bottom:22px;
+    }
+    .summary-card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:22px 20px;
+      box-shadow:var(--shadow);
+    }
+    .label{
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--muted);
+      font-weight:800;
+      margin-bottom:8px;
+    }
+    .value{
+      font-size:34px;
+      line-height:1;
+      font-weight:800;
+      color:var(--navy);
+      margin-bottom:8px;
+    }
+    .note{
+      font-size:14px;
+      color:var(--muted);
+    }
+    .status.offtrack{
+      display:inline-flex;
+      padding:7px 12px;
+      border-radius:999px;
+      background:var(--bad);
+      color:#a43131;
+      font-size:12px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.04em;
+    }
+
+    section{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      padding:34px;
+      margin-bottom:22px;
+    }
+    h2{
+      margin:0 0 8px 0;
+      font-size:28px;
+      color:var(--navy);
+    }
+    .section-sub{
+      margin:0 0 22px 0;
+      color:var(--muted);
+      font-size:16px;
+      max-width:900px;
+    }
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+    .card{
+      background:#fbfcfd;
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:20px;
+    }
+    .card h3{
+      margin:0 0 10px 0;
+      color:var(--navy);
+      font-size:18px;
+    }
+    .card p{
+      margin:0;
+      color:var(--text);
+    }
+
+    .deliverables{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:16px;
+      margin-top:8px;
+    }
+
+    .deliverable{
+      background:#fbfcfd;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+    }
+
+    .deliverable:last-child{
+      grid-column:span 2;
+    }
+
+    .deliverable h3{
+      margin:0 0 8px 0;
+      font-size:17px;
+      color:var(--navy);
+    }
+    .deliverable ul{
+      margin:0;
+      padding-left:18px;
+    }
+    .deliverable li{
+      margin:6px 0;
+    }
+
+    .next-step{
+      border:1px solid var(--line);
+      background:linear-gradient(135deg,#eff7f7,#f8fbfc);
+      border-radius:20px;
+      padding:22px;
+      font-size:16px;
+    }
+    .next-step strong{color:var(--navy)}
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      border-radius:999px;
+      padding:6px 11px;
+      font-size:11px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.04em;
+      margin-bottom:10px;
+    }
+    .done{background:var(--ok);color:#0f6b48}
+    .progress{background:var(--warn);color:#8a5a00}
+    .pending{background:var(--bad);color:#a43131}
+
+    a.inline-link{
+      color:var(--navy);
+      font-weight:700;
+      text-decoration:none;
+      border-bottom:1px solid rgba(11,53,81,.25);
+    }
+
+    @media (max-width: 980px){
+      .summary,.grid-2,.deliverables{grid-template-columns:1fr}
+      .deliverable:last-child{grid-column:auto}
+    }
+    @media (max-width: 700px){
+      .topbar-inner,.wrap{padding-left:16px;padding-right:16px}
+      .hero{padding:28px 24px}
+      h1{font-size:32px}
+      section{padding:24px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="KAIZEN_FG_Isotipo(4).png" alt="KFG Logo" />
+        <div>Rock Q1 · Cultura Organizacional KFG</div>
+      </div>
+      <nav class="nav">
+        <a href="#resumen">Resumen</a>
+        <a href="#vision">Visión general</a>
+        <a href="#avances">Avances</a>
+        <a href="#proximos">Próximos pasos</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Rock Q1 · Cultura Organizacional</div>
+      <h1>Desarrollo e implementación fase 1 de 4 del programa integral de cultura organizacional</h1>
+      <p>
+        La fase inicial del programa permitió avanzar en definiciones clave de cultura, medición del clima laboral,
+        normativas, lineamientos de comunicación y preparación de las primeras iniciativas derivadas de la escucha activa.
+      </p>
+    </header>
+
+    <div class="summary" id="resumen">
+      <div class="summary-card">
+        <div class="label">Fases del programa</div>
+        <div class="value">1 / 4</div>
+        <div class="note">Primera fase desarrollada dentro del programa cultural.</div>
+      </div>
+
+      <div class="summary-card">
+        <div class="label">Hitos cumplidos</div>
+        <div class="value">3 / 5</div>
+        <div class="note">Tres hitos cerrados; el resto depende de aprobaciones finales.</div>
+      </div>
+
+      <div class="summary-card">
+        <div class="label">Nivel de cumplimiento</div>
+        <div class="value">60%</div>
+        <div class="note">Nivel de cumplimiento Q1 2026.</div>
+      </div>
+
+      <div class="summary-card">
+        <div class="label">Status del proyecto</div>
+        <div class="value" style="font-size:22px; line-height:1.15;">Off Track</div>
+        <div class="note"><span class="status offtrack">Off Track</span></div>
+      </div>
+    </div>
+
+    <section id="vision">
+      <h2>Visión general</h2>
+      <p class="section-sub">
+        El Programa Integral de Cultura Organizacional de KFG se estructura en cuatro fases estratégicas orientadas
+        a asegurar una implementación sólida, medible y alineada con la visión corporativa. La Fase I sentó las bases
+        del modelo cultural a través de diagnóstico, diseño y activación inicial en cinco frentes: clima laboral,
+        benchmark de tendencias, normativas y ways of work, plan de comunicación y preparación de iniciativas culturales.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Contexto del proyecto</h3>
+          <p>
+            La roca contempló la revisión de tendencias actuales, la escucha activa del colaborador mediante la encuesta
+            WP2W, la redefinición de normativas y beneficios, el diseño del plan de comunicación interna y la preparación
+            de la presentación integral de cultura organizacional.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Lectura ejecutiva</h3>
+          <p>
+            El trabajo técnico de la fase está avanzado y permitió generar insumos estratégicos relevantes; actualmente se debe revisar y aprobar contenido a fin de realizar la presentación formal del programa al Equipo de Liderazgo y posterior implementación en otra fase de la roca.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="avances">
+      <h2>Avances relevantes por eje</h2>
+      <p class="section-sub">
+        A continuación, se presentan los principales entregables desarrollados durante la ejecución de la fase. Estos avances
+        constituyen la base para consolidar el modelo de cultura organizacional de KFG.
+      </p>
+
+      <div class="deliverables">
+        <div class="deliverable">
+          <span class="badge done">Hito 1 · Completado</span>
+          <h3>Visión de Cultura Organizacional</h3>
+          <ul>
+            <li>Revisión de tendencias nacionales e internacionales en cultura organizacional.</li>
+            <li>Desarrollo de estrategias alineadas a la identidad corporativa de KFG.</li>
+            <li>Presentación de la visión “Cultura Organizacional” para aprobación.</li>
+            <li>Definición de la visión cultural de la empresa.</li>
+          </ul>
+        </div>
+
+        <div class="deliverable">
+          <span class="badge done">Hito 2 · Completado</span>
+          <h3>Escucha Activa & Clima Laboral</h3>
+          <ul>
+            <li>Consolidación de resultados completos de la encuesta WP2W.</li>
+            <li>Identificación de los 5 indicadores más altos y más bajos, y brechas entre percepción general y liderazgo.</li>
+            <li>Comparativo con la medición de clima 2024.</li>
+            <li>Entrega del informe comparativo de avances y áreas a reforzar.</li>
+            <li><a class="inline-link" href="https://kaizenholdings.github.io/InformeQ12026-Cultura-KFG/" target="_blank">Abrir informe de clima KFG</a></li>
+          </ul>
+        </div>
+
+        <div class="deliverable">
+          <span class="badge done">Hito 3 · Completado</span>
+          <h3>Normativas & Ways of Work</h3>
+          <ul>
+            <li>Benchmark de tendencias nacionales e internacionales en compensación remunerativa y no remunerativa.</li>
+            <li>Desarrollo de propuestas y acciones de alto impacto para los trabajadores.</li>
+            <li>Revisión de las propuestas con Gerencia General.</li>
+            <li>Presentación inicial de normativas y formas de operar.</li>
+          </ul>
+        </div>
+
+        <div class="deliverable">
+          <span class="badge progress">Hito 4 · On Track</span>
+          <h3>Plan de Comunicación Interna</h3>
+          <ul>
+            <li>Diseño del plan anual de comunicación interna, incluyendo objetivos, canales, responsables y mejores prácticas.</li>
+            <li>Presentación del plan anual y aprobación por parte de Gerencia General.</li>
+            <li>Pendiente aprobación de la campaña comunicacional de cultura y de los mensajes clave asociados al clima laboral.</li>
+          </ul>
+        </div>
+
+        <div class="deliverable">
+          <span class="badge pending">Hito 5 · Off Track</span>
+          <h3>Ejecución e impulso de Cultura Organizacional</h3>
+          <ul>
+            <li>Revisión y aprobación del Plan de Cultura.</li>
+            <li>Entrega del informe final al Equipo de Liderazgo.</li>
+            <li>Preparación para presentación en fase #2 del programa.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="proximos">
+      <h2>Próximos pasos</h2>
+      <p class="section-sub">
+        La siguiente etapa del proyecto requiere el cierre de validaciones y la preparación formal del contenido a presentar.
+      </p>
+
+      <div class="next-step">
+        <strong>Siguiente fase del programa:</strong> revisión y aprobación de contenido, elaboración de presentación para el Equipo de Liderazgo.
+      </div>
+    </section>
+  </main>
+</body>
+</html>
